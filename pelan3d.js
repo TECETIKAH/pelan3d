@@ -4,7 +4,7 @@
 //  bilik, warna dan kedudukan di sini sahaja. Kod di bawah garis
 //  "KOD PROGRAM" tidak perlu disentuh.
 //
-//  Kedudukan diukur dalam PIKSEL pada gambar pelan kedudukan kelas 2026
+//  Kedudukan diukur dalam PIKSEL pada gambar pelan kedudukan kelas 2027
 //  (lebar gambar ±1700 piksel). x = kiri→kanan, y = atas→bawah pelan.
 // =====================================================================
 
@@ -57,18 +57,22 @@ const KATEGORI = {
 // "(andaian)" = belum disahkan – sila betulkan jika salah.
 const NAMA_PENUH = {
   BSJ: 'Bilik St. John', BK: 'Bilik Kebudayaan', F1: 'Bilik Kesihatan', F2: 'Bilik PA',
-  BS1: 'Bilik SPBT1 (Men. Atas)', BSI: 'Bilik SPBT1 (Men. Atas) (andaian: BSI = BS1)',
+  BS1: 'Bilik SPBT1 (Men. Atas)', BSI: 'Bilik SPBT 1',
   MK1: 'Makmal Komputer 1', MK2: 'Makmal Komputer 2', BS3: 'Bilik SPBTT3 (BOSS)',
   T1: 'Tandas Pelajar Perempuan', T2: 'Tandas Pelajar Lelaki', T3: 'Tandas Pelajar Perempuan',
   T4: 'Tandas Pelajar Lelaki', T5: 'Tandas Pelajar Perempuan', T6: 'Tandas Guru Lelaki',
   T7: 'Tandas Guru Perempuan', T8: 'Stor', T9: 'Stor', T10: 'Tandas Pelajar Perempuan',
   T11: 'Tandas Pelajar Lelaki',
   A1: 'Bilik Data', A2: 'Bilik Peperiksaan', A3: 'Dewan Tuan Melor (Bilik Mesyuarat Utama)',
-  A4: 'Bilik PKHEM', A5: 'Bilik SU Disiplin', A6: 'Bilik Kelab Koir', A7: 'Bilik Galeri Sejarah',
-  A8: 'Bilik Pancaragam', A9: 'Bilik Kerja Kursus T6', A10: 'Bilik Elektif', A11: 'Bilik Ping Pong',
+  A4: 'Bilik PKHEM & Disiplin', A5: 'Bilik SU Disiplin', A6: 'Bilik Kelab Koir', A7: 'Bilik Galeri Sejarah',
+  A8: 'Bilik Pancaragam', A9: 'Bilik Kerja Kursus T6', A10: 'Bilik Elektif', A11: 'Bilik Ping Pong', A12: 'Stor PBB',
   B1: 'Bilik PJPK', B2: 'Bilik Rebana Cina', B3: 'Stor Kadet Polis', B4: 'Stor PKBM',
   B5: 'Stor Sukan', B6: 'Bilik Semkan Buku', B7: 'Bilik PK Ting. 6', B8: 'Bilik PK Kokurikulum',
   B9: 'Bilik PK Pentadbiran', B10: 'Bilik SU Kokurikulum', B11: 'Bilik Guru Kanan',
+  MS1: 'Makmal Sains 1', MS2: 'Makmal Sains 2', MS3: 'Makmal Sains 3',
+  'BS BR': 'Bilik Persediaan Makmal Biologi dan Fizik', 'BS K': 'Bilik Persediaan Makmal Kimia',
+  'BS T1': 'Bilik Persediaan Makmal Sains Tingkatan 1', BS2: 'Bilik Stor',
+  'BST2/3': 'Bilik Persediaan Makmal Sains Tingkatan 2 dan 3', // MM: belum diketahui
   APD: 'Bilik APD', 'B.STEM': 'Bilik STEM', P1: 'Kelas Peralihan',
   'STOR': 'Stor Am',
 };
@@ -83,20 +87,20 @@ const BLOK = [
   { nama: 'G', y: 395, koridor: 1, tanda: '#6a1b9a', kumpulan: 'atas',
     tangga: [[345, 380]],
     aras: [
-      [['TEMPAT LETAK KERETA', 333, 420, 'ruang'], ['KOPERASI SMCH', 420, 625]],   // Aras 1
+      [['TEMPAT LETAK KERETA', 333, 420, 'ruang'], ['KOPERASI SMCH', 420, 625]],   // Aras 1 (2027: sama)
       [['MS2', 333, 420], ['BST2/3', 420, 540]],                                    // Aras 2
       [['MK2', 333, 380], ['F1', 380, 400], ['F2', 400, 420], ['BILIK PIBG', 420, 540]], // Aras 3
-      [['1R', 333, 420], ['1P', 420, 540]],                                         // Aras 4
-      [['4S1', 333, 420], ['BILIK ORKESTRA', 420, 540]],                            // Aras 5
+      [['2R', 333, 420], ['2P', 420, 540]],                                         // Aras 4
+      [['4K1', 333, 420], ['BILIK ORKESTRA', 420, 540]],                            // Aras 5
     ] },
   { nama: 'F', y: 395, koridor: 1, tanda: '#1565c0', kumpulan: 'atas', papan: 'BLOK F (BANGUNAN SAINS)',
     tangga: [[640, 675], [1045, 1080]],
     aras: [
-      [['T3', 625, 665], ['BILIK BACAAN', 665, 882], ['5K3', 882, 982], ['4S3', 982, 1072], ['3M', 1072, 1150], ['5V2', 1150, 1230], ['T4', 1230, 1270]],
+      [['T3', 625, 665], ['BILIK BACAAN', 665, 882], ['4S1', 882, 980], ['4S2', 980, 1045], ['A12', 1045, 1085], ['4S3', 1085, 1150], ['5S3', 1150, 1230], ['T4', 1230, 1270]],
       [['MS3', 540, 625], ['BK', 625, 665], ['BSJ', 665, 700], ['MAKMAL BIOLOGI', 700, 818], ['BS BR', 818, 880], ['MAKMAL FIZIK', 880, 980], ['BS K', 980, 1090], ['MAKMAL KIMIA', 1090, 1195], ['STOR KIMIA', 1195, 1270]],
-      [['UNIT B&K', 540, 625], ['T1', 625, 665], ['T2', 665, 700], ['BILIK SUMUR', 700, 805], ['5K2', 805, 880], ['5S1', 880, 962], ['5S2', 962, 1040], ['5S3', 1040, 1117], ['5K1', 1117, 1195], ['5V1', 1195, 1270]],
-      [['BILIK SENI 2', 540, 625], ['BSI', 625, 665], ['2B', 665, 742], ['1A', 742, 805], ['1B', 805, 880], ['1D', 880, 962], ['1J', 962, 1040], ['1K', 1040, 1117], ['1M', 1117, 1195], ['BS2', 1195, 1270]],
-      [['3R', 540, 625], ['BILIK PENGAWAS', 625, 700], ['2J', 700, 805], ['3A', 805, 880], ['2K', 880, 962], ['3D', 962, 1040], ['3J', 1040, 1117], ['3K', 1117, 1195], ['3P', 1195, 1270]],
+      [['UNIT B&K', 540, 625], ['T1', 625, 665], ['T2', 665, 700], ['BILIK DISIPLIN 2', 700, 805], ['5V1', 805, 880], ['5S1', 880, 962], ['5S2', 962, 1040], ['5K1', 1040, 1117], ['5K2', 1117, 1195], ['5K3', 1195, 1270]],
+      [['5V2', 540, 625], ['BSI', 625, 665], ['4V2', 665, 742], ['2A', 742, 805], ['2B', 805, 880], ['2D', 880, 962], ['2J', 962, 1040], ['2K', 1040, 1117], ['2M', 1117, 1195], ['BS2', 1195, 1270]],
+      [['3A', 540, 625], ['BILIK PENGAWAS', 625, 700], ['3B', 700, 805], ['3D', 805, 880], ['3J', 880, 962], ['3K', 962, 1040], ['3M', 1040, 1117], ['3P', 1117, 1195], ['3R', 1195, 1270]],
     ] },
   { nama: 'E', y: 395, koridor: 1, tanda: '#2e7d32', kumpulan: 'atas',
     tangga: [[1300, 1335]],
@@ -109,23 +113,23 @@ const BLOK = [
     tangga: [[345, 380], [715, 750]],
     aras: [
       [['TEMPAT LETAK KERETA', 333, 545, 'ruang'], ['B1', 545, 582], ['B2', 582, 625], ['B3', 625, 680], ['B4', 680, 733], ['B5', 733, 757]],
-      [['2P', 333, 425], ['2M', 425, 547], ['B6', 547, 590], ['BILIK AGAMA & BILIK SOLAT', 590, 712], ['T7', 712, 757]],
+      [['1R', 333, 425], ['BILIK PEND. ISLAM', 425, 547], ['B6', 547, 590], ['BILIK AGAMA & BILIK SOLAT', 590, 712], ['T7', 712, 757]],
       [['BILIK GERAKAN', 333, 425], ['B7', 425, 469], ['B8', 469, 513], ['B10', 513, 557], ['B9', 557, 600], ['BILIK GURU', 600, 697], ['B11', 697, 757]],
-      [['2R', 333, 425], ['4V1', 425, 547], ['4V2', 547, 630], ['BILIK GEOGRAFI', 630, 712], ['T8', 712, 735], ['T9', 735, 757]],
-      [['4S2', 333, 425], ['4K1', 425, 547], ['4K2', 547, 630], ['4K3', 630, 712], ['T10', 712, 735], ['T11', 735, 757]],
+      [['1P', 333, 425], ['1M', 425, 547], ['P1', 547, 630, 'peralihan'], ['BILIK GEOGRAFI', 630, 712], ['T8', 712, 735], ['T9', 735, 757]],
+      [['4K2', 333, 425], ['4K3', 425, 547], ['4V1', 547, 630], ['1K', 630, 712], ['T10', 712, 735], ['T11', 735, 757]],
     ] },
   { nama: 'C', y: 885, koridor: -1, tanda: '#ef6c00', kumpulan: 'bawah',
     tangga: [[1080, 1115]],
     aras: [
-      [['BILIK PAM', 757, 813], ['2A', 813, 885], ['2D', 885, 962], ['P1', 962, 1040, 'peralihan'], ['3B', 1040, 1117], ['L6A2', 1117, 1197], ['L6A1', 1197, 1280], ['GALERI SEJARAH SEKOLAH', 1280, 1355], ['T4', 1355, 1397]],
+      [['BILIK PAM', 757, 813], ['1A', 813, 885], ['1B', 885, 962], ['1D', 962, 1040], ['1J', 1040, 1117], ['L6A2', 1117, 1197], ['L6A1', 1197, 1280], ['BILIK MING JIN', 1280, 1355], ['T4', 1355, 1397]],
       [['T6', 757, 813], ['U6SP', 813, 885], ['U6SB', 885, 962], ['U6A1', 962, 1040], ['U6A2', 1040, 1117], ['U6A3', 1117, 1197], ['L6A3', 1197, 1280], ['L6SB', 1280, 1355], ['T5', 1355, 1397]],
     ] },
   { nama: 'D', y: 885, koridor: -1, tanda: '#00838f', kumpulan: 'bawah',
     tangga: [[1420, 1455]],
     aras: [
-      [['B.PROGRAM STUDIO RBT', 1397, 1505], ['L6SP', 1505, 1612]],
-      [['BENGKEL RBT', 1397, 1505], ['BENGKEL RBT', 1505, 1612]],
-      [['BILIK ELEKTIF 2', 1397, 1505], ['BILIK TARIAN CINA', 1505, 1612]],
+      [['BILIK MASAKAN', 1397, 1505], ['BILIK SEMINAR', 1505, 1612]],
+      [['BENGKEL E & E', 1397, 1505], ['BENGKEL RBT', 1505, 1612]],
+      [['L6SP', 1397, 1505], ['BILIK TARIAN CINA', 1505, 1612]],
     ] },
 ];
 
@@ -357,7 +361,7 @@ function kenalJenis(kod, penuh) {
   if (/KANTIN|KOPERASI/.test(s)) return 'kantin';
   if (/MAKMAL|STEM|BENGKEL|STUDIO/.test(s)) return 'makmal';
   if (/DEWAN|STADIUM/.test(s)) return 'dewan';
-  if (/PENGETUA|PEJABAT|GURU|\bPK\b|DATA|PEPERIKSAAN|\bSU\b|PIBG|B&K|PENGAWAS|GERAKAN|MESYUARAT|PENGAWAL|SPBT/.test(s)) return 'pentadbiran';
+  if (/PENGETUA|PEJABAT|GURU|\bPK\b|DATA|PEPERIKSAAN|\bSU\b|PIBG|B&K|PENGAWAS|GERAKAN|MESYUARAT|DISIPLIN|PENGAWAL|SPBT/.test(s)) return 'pentadbiran';
   if (/LETAK KERETA|DATARAN|FOYER|RUANG|LALUAN|PADANG|GELANGGANG/.test(s)) return 'ruang';
   return 'khas';
 }
